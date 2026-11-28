@@ -19,6 +19,9 @@
 # second failure in a row a warning names the reason, so a refresher that
 # stops working never goes unnoticed.
 #
+# While hooks/notify.sh is paused (~/.local/state/claude-notify/paused exists),
+# the line starts with 🔕 so the pause is not forgotten.
+#
 # Reference: https://code.claude.com/docs/en/statusline.md
 
 input=$(cat)
@@ -159,8 +162,12 @@ if [ -n "$pct7" ]; then
   fi
 fi
 
-printf '%s 5h %s%s%s  %s%s %s%s   %s 7d %s%s%s  %s%s %s%s%s\n' \
-  "$ICON_5H" "$color5" "$disp_pct5" "$RESET" \
+# hooks/notify.sh sends nothing while this file exists.
+paused=""
+[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/claude-notify/paused" ] && paused="$YELLOW🔕 通知停止中$RESET   "
+
+printf '%s%s 5h %s%s%s  %s%s %s%s   %s 7d %s%s%s  %s%s %s%s%s\n' \
+  "$paused" "$ICON_5H" "$color5" "$disp_pct5" "$RESET" \
   "$DIM" "$ICON_ARROW" "$disp_reset5" "$RESET" \
   "$ICON_7D" "$color7" "$disp_pct7" "$RESET" \
   "$DIM" "$ICON_ARROW" "$disp_reset7" "$RESET" "$models_out"

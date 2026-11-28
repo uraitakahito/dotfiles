@@ -75,6 +75,19 @@ expect "NTFY_TOPIC unset: nothing sent" "$out"
 out=$(hook stop '{session_id: "s6", cwd: $cwd, last_assistant_message: ""}')
 expect "an empty reply says so" "$out" '.message == "（本文なし）"'
 
+mkdir -p "$tmp/state/claude-notify"
+touch "$tmp/state/claude-notify/paused"
+out=$(hook stop '{session_id: "s9", cwd: $cwd, last_assistant_message: "x"}')
+expect "paused: nothing sent" "$out"
+out=$(hook notification '{session_id: "s9", cwd: $cwd, notification_type: "permission_prompt",
+  message: "Claude needs your permission to use Bash"}')
+expect "paused: no permission prompt either" "$out"
+hook prompt '{session_id: "s9", cwd: $cwd, prompt: "x"}' >/dev/null
+expect "paused: the request is not remembered" "$([ -e "$tmp/state/claude-notify/s9.json" ] && echo "s9.json written")"
+rm "$tmp/state/claude-notify/paused"
+out=$(hook stop '{session_id: "s9", cwd: $cwd, last_assistant_message: "x"}')
+expect "resumed: sent again" "$out" '.title | startswith("✅ 完了 · ")'
+
 export CLAUDE_CODE_BRIDGE_SESSION_ID=session_TEST
 out=$(hook stop '{session_id: "s7", cwd: $cwd, last_assistant_message: "x"}')
 expect "a tap opens the session on claude.ai" "$out" '.click == "https://claude.ai/code/session_TEST"'
