@@ -2,7 +2,7 @@
 {
   // roster push が、push の前に流す確かめ（書き方は roster の docs-site の設定のページの「push の前の確かめ」）。
   // CI（.github/workflows の claude-settings.yml・hadolint.yml）の job を、並びも同じに手元で流す。
-  // それに、CI に無い shellcheck（ci/shellcheck.sh。tracked の *.sh をみな見る）を足す。
+  // それに、CI に無い shellcheck（ci/shellcheck.sh。tracked の *.sh をみな見る。版で増える info・style では止めない）を足す。
   // どれも通信に依らず、home の file を書き換えない（試験は mktemp の folder で動く）。
   // 要る道具: python3・bash・jq・git・hadolint・shellcheck（brew で入れる）。依存を入れる用意は要らない。
   "push": {
