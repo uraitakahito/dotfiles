@@ -162,9 +162,12 @@ if [ -n "$pct7" ]; then
   fi
 fi
 
-# hooks/notify.sh sends nothing while this file exists.
+# hooks/notify.sh sends nothing while this file exists. Braces matter: under a
+# UTF-8 locale, bash 3.2 takes the emoji's first byte as part of the name in
+# "$YELLOW" written right before it, which drops both the color and that byte
+# (statusline-test.sh checks for the pattern).
 paused=""
-[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/claude-notify/paused" ] && paused="$YELLOW🔕 通知停止中$RESET   "
+[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/claude-notify/paused" ] && paused="${YELLOW}🔕 通知停止中${RESET}   "
 
 printf '%s%s 5h %s%s%s  %s%s %s%s   %s 7d %s%s%s  %s%s %s%s%s\n' \
   "$paused" "$ICON_5H" "$color5" "$disp_pct5" "$RESET" \
