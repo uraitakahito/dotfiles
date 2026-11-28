@@ -1,0 +1,36 @@
+// roster（uraitakahito/roster）の担当が、この repo で push するときの設定。書いていない欄は既定のまま。
+{
+  // roster push が、push の前に流す確かめ（書き方は roster の docs-site の設定のページの「push の前の確かめ」）。
+  // CI（.github/workflows の claude-settings.yml・hadolint.yml）の job を、並びも同じに手元で流す。
+  // それに、CI に無い shellcheck（ci/shellcheck.sh。tracked の *.sh をみな見る）を足す。
+  // どれも通信に依らず、home の file を書き換えない（試験は mktemp の folder で動く）。
+  // 要る道具: python3・bash・jq・git・hadolint・shellcheck（brew で入れる）。依存を入れる用意は要らない。
+  "push": {
+    "checks": [
+      {
+        "name": "check-permissions",
+        "run": ["python3", "config/claude-code/check-permissions.py", "config/claude-code/settings.json"],
+      },
+      {
+        "name": "test-notify",
+        "run": ["bash", "config/claude-code/hooks/notify-test.sh"],
+      },
+      {
+        "name": "test-curl-loopback-only",
+        "run": ["python3", "config/claude-code/hooks/curl-loopback-only-test.py", "config/claude-code/hooks/curl-loopback-only.sh"],
+      },
+      {
+        "name": "test-statusline",
+        "run": ["bash", "config/claude-code/statusline-test.sh"],
+      },
+      {
+        "name": "hadolint",
+        "run": ["hadolint", "--failure-threshold", "error", "Dockerfile"],
+      },
+      {
+        "name": "shellcheck",
+        "run": ["ci/shellcheck.sh"],
+      },
+    ],
+  },
+}
