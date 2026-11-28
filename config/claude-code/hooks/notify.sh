@@ -12,6 +12,10 @@
 # last minute), nor when NTFY_TOPIC is unset (Dev Containers, CI).
 # NTFY_DRYRUN=1 prints the JSON instead of sending it.
 #
+# To pause every push: touch ~/.local/state/claude-notify/paused
+# To resume:           rm ~/.local/state/claude-notify/paused
+# While paused, statusline.sh shows 🔕 so the pause is not forgotten.
+#
 set -u
 umask 077
 
@@ -22,6 +26,9 @@ field() { printf '%s' "$payload" | jq -r "$1 // empty" 2>/dev/null; }
 
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/claude-notify"
 state="$state_dir/$(field .session_id).json"
+
+# Paused by hand; statusline.sh checks the same file.
+[ -e "$state_dir/paused" ] && exit 0
 
 # Anything printed for UserPromptSubmit reaches Claude as context, so print nothing.
 if [ "$event" = prompt ]; then
