@@ -24,6 +24,9 @@ if is-darwin; then
   #
   # Homebrew's rustup is keg-only. Put its proxies (cargo, rustc, ...) first in PATH
   # so that each repo's rust-toolchain.toml selects the toolchain.
+  # path_prepend adds the directory only if it exists, so after `brew install rustup`
+  # open a new shell. The formula ships no `rustup-init`: set up with
+  # `rustup default stable` instead (see README.md).
   #
   path_prepend /opt/homebrew/opt/rustup/bin
 
