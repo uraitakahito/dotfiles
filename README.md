@@ -31,3 +31,17 @@ RUN cd /home/${user_name} && \
     "dotfiles.installCommand": "install.sh"
 }
 ```
+
+## Mac で Rust を使う（Homebrew の rustup）
+
+今の Homebrew の `rustup`（1.29.3 で確かめた）は `rustup-init` を入れない（`brew install` の Caveats に「This formula no longer provides `rustup-init`.」と出る）。`rustup-init -y --no-modify-path …` は打たず、次のようにする。
+
+```sh
+brew install rustup
+exec zsh               # 新しい shell で、config/zsh/conf.d/05-platform.zsh が /opt/homebrew/opt/rustup/bin を PATH の先に置く
+rustup default stable  # 既定の toolchain を入れる
+```
+
+- `rustup` は keg-only なので、PATH は brew でなく上の zsh の設定が足す。設定は folder が在る時だけ足すので、`brew install rustup` の後は新しい shell を開く。
+- 既定の toolchain を持たない（`--default-toolchain none` の）形にしたい時は、`rustup default stable` を打たない。`rust-toolchain.toml` のある repo の中で `cargo` を打てば、その版が入って使われる。
+- `cargo install` で入れた道具は `~/.cargo/bin` に入る（同じ設定が PATH に足す）。
