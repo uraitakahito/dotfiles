@@ -44,4 +44,4 @@ rustup default stable  # 既定の toolchain を入れる
 
 - `rustup` は keg-only なので、PATH は brew でなく上の zsh の設定が足す。設定は folder が在る時だけ足すので、`brew install rustup` の後は新しい shell を開く。
 - 既定の toolchain を持たない（`--default-toolchain none` の）形にしたい時は、`rustup default stable` を打たない。`rust-toolchain.toml` のある repo の中で `cargo` を打てば、その版が入って使われる。
-- `cargo install` で入れた道具は `~/.cargo/bin` に入る（同じ設定が PATH に足す）。
+- `cargo install` で入れた道具は `~/.cargo/bin` に入る（同じ設定が PATH に足す）。この folder も在る時だけ足すので、初めての `cargo install` の後も新しい shell を開く。
