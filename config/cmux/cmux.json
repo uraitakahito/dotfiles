@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
-  "schemaVersion": 1,
+  "schemaVersion": 1
 
   // dotfiles で管理する（~/.config/cmux は dotfiles の config/cmux への symlink。install.sh が張る）。
   // 書いてある設定だけが効き、ほかは設定画面の値か既定の値になる。全項目と既定の値は `cmux config docs` で見る。
@@ -13,9 +13,9 @@
   // roster が有って動かない時は「Notification Hook Failed」が出る。
   // 出すバナーを替えたいときは、~/.config/roster/banner.jsonc に書く。たとえば DevOps Engineer 担当が答え終わったときも出すなら、
   //   { "banner": { "devops-engineer": { "turn": "show" } } }
-  "notifications": {
-    "hooks": [
-      {"id":"roster-banner","command":"[ -x \"$HOME/projects/ai/roster/cli/bin/roster\" ] || { echo '{}'; exit 0; }; exec \"$HOME/projects/ai/roster/cli/bin/roster\" banner hook","timeoutSeconds":5}
-    ]
-  }
+  // "notifications": {
+  //   "hooks": [
+  //     {"id":"roster-banner","command":"[ -x \"$HOME/projects/ai/roster/cli/bin/roster\" ] || { echo '{}'; exit 0; }; exec \"$HOME/projects/ai/roster/cli/bin/roster\" banner hook","timeoutSeconds":5}
+  //   ]
+  // }
 }
