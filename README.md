@@ -45,3 +45,11 @@ rustup default stable  # 既定の toolchain を入れる
 - `rustup` は keg-only なので、PATH は brew でなく上の zsh の設定が足す。設定は folder が在る時だけ足すので、`brew install rustup` の後は新しい shell を開く。
 - 既定の toolchain を持たない（`--default-toolchain none` の）形にしたい時は、`rustup default stable` を打たない。`rust-toolchain.toml` のある repo の中で `cargo` を打てば、その版が入って使われる。
 - `cargo install` で入れた道具は `~/.cargo/bin` に入る（同じ設定が PATH に足す）。この folder も在る時だけ足すので、初めての `cargo install` の後も新しい shell を開く。
+
+## Codex CLI の置き場
+
+Codex CLI の設定・login・履歴の置き場（`CODEX_HOME`）は、`config/zsh/conf.d/03-codex.zsh` が `~/.config/codex` に決める（Claude Code の `CLAUDE_CONFIG_DIR` を決める `02-claude.zsh` と同じ式。先に `CODEX_HOME` が在ればその値、`XDG_CONFIG_HOME` が在ればその下）。folder が無ければ、同じ file が権限 700 で作る（Codex は、名指された folder が無いと誤りで止まり、自分では作らない）。
+
+- login は置き場ごとに別。初めての Mac では、新しい shell で `codex login` を打つ。
+- `config.toml` は dotfiles で持たない（Codex が自分で書き換え、Mac ごとの絶対 path が入るため）。前の置き場 `~/.codex` の設定を持っていく時は、手で `cp ~/.codex/config.toml ~/.config/codex/` と写す。
+- zsh を通らずに起きる物（Finder・Dock から起こす app、エディタの拡張）には、この変数は届かない。
