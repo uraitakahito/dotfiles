@@ -1,8 +1,8 @@
 # Codex CLI config directory.
 #
 # CODEX_HOME is the single base dir the Codex CLI reads (default ~/.codex).
-# config.toml, auth.json (login), sessions and MCP logins all live under it,
-# so each CODEX_HOME has its own login.
+# config.toml, auth.json (login) and sessions live under it, so each
+# CODEX_HOME has its own login (with the default file-based credential store).
 #
 # Same expression as 02-claude.zsh: honor an existing value, otherwise
 # default to the XDG path next to claude/gemini under ~/.config.
